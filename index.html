@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Funny Prank 😂</title>
+<style>
+body {
+  background: #ffe6f0;
+  font-family: Arial;
+  text-align: center;
+  padding-top: 100px;
+}
+
+h1 {
+  color: #ff4081;
+}
+
+button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #28c76f;
+  color: white;
+}
+
+#no {
+  background: #ff4757;
+  color: white;
+  position: absolute;
+}
+</style>
+</head>
+<body>
+
+<h1>Are you ready for a surprise? 😂</h1>
+
+<button id="yes" onclick="alert('HAHA! You got pranked by Jalal😂')">
+YES
+</button>
+
+<button id="no" onmouseover="moveButton()">
+NO
+</button>
+
+<script>
+function moveButton() {
+  const btn = document.getElementById("no");
+  btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+</script>
+
+</body>
+</html>
