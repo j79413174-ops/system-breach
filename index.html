@@ -3,339 +3,385 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DARK SIGNAL - Horror Prank</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK SIGNAL</title>
 
 <style>
-*{box-sizing:border-box}
+* { box-sizing: border-box; }
 
-body{
- margin:0;
- min-height:100vh;
- background:#020403;
- color:#00ff66;
- font-family:Consolas,monospace;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:15px;
- overflow-x:hidden;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  color: white;
+  min-height: 100vh;
 }
 
-body.flash{
- animation:flash .25s 5;
+.screen {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
 }
 
-@keyframes flash{
- 50%{background:#310000}
+.screen.active { display: flex; }
+
+/* OFFER */
+#offer {
+  background: white;
+  color: #222;
 }
 
-.container{
- width:100%;
- max-width:650px;
- background:#050b07;
- border:1px solid #00ff66;
- box-shadow:0 0 30px #00ff6644;
- padding:22px;
- border-radius:8px;
+.offer-card {
+  background: #f4f4f4;
+  border: 2px solid #00dd22;
+  border-radius: 12px;
+  padding: 30px;
+  width: min(400px, 95%);
+  box-shadow: 0 0 20px #00dd2255;
 }
 
-h1{
- text-align:center;
- color:#ff2222;
- text-shadow:0 0 15px red;
- letter-spacing:4px;
- animation:glitch 2s infinite;
+.offer-card h2 { margin-top: 0; }
+
+.claim {
+  background: #00ef16;
+  border: 0;
+  border-radius: 9px;
+  padding: 17px 30px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00ef16;
 }
 
-@keyframes glitch{
- 0%,90%,100%{transform:translateX(0)}
- 92%{transform:translateX(3px)}
- 95%{transform:translateX(-3px)}
+/* TERMINAL */
+#terminal {
+  background: #050505;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.subtitle{
- text-align:center;
- color:#888;
- font-size:11px;
+.terminal-box {
+  width: min(750px, 100%);
+  text-align: left;
+  font-family: monospace;
 }
 
-.notice{
- text-align:center;
- color:#ff4444;
- font-size:12px;
- border:1px solid #772222;
- padding:9px;
- margin:18px 0;
+.terminal-title {
+  color: red;
+  text-align: center;
+  font-size: 27px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px red;
 }
 
-.terminal{
- background:#000;
- border:1px solid #174c27;
- height:280px;
- overflow:auto;
- padding:14px;
- font-size:12px;
- line-height:1.9;
- overflow-wrap:anywhere;
+.simulation {
+  color: #aaa;
+  text-align: center;
+  font-size: 12px;
 }
 
-.line{margin-bottom:5px}
-.red{color:#ff3030}
-.green{color:#00ff66}
-
-.progress-bg{
- height:12px;
- background:#222;
- margin-top:20px;
- border-radius:20px;
- overflow:hidden;
+#logs {
+  min-height: 270px;
+  padding: 18px;
+  border: 1px solid #333;
+  background: #090909;
+  line-height: 2;
+  overflow-wrap: anywhere;
 }
 
-.progress{
- height:100%;
- width:0;
- background:#00ff66;
- box-shadow:0 0 15px #00ff66;
- transition:width .2s;
+.log {
+  animation: appear .4s ease;
+  color: #00ff66;
 }
 
-#percent{
- text-align:right;
- font-size:12px;
- margin-top:7px;
+.log.warning { color: #ffcc00; }
+.log.danger { color: #ff3333; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-button{
- width:100%;
- padding:15px;
- margin-top:20px;
- background:#790000;
- color:white;
- border:1px solid red;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
+.progress {
+  height: 15px;
+  background: #222;
+  margin-top: 20px;
+  border: 1px solid #555;
 }
 
-button:disabled{opacity:.6}
-
-#countdown{
- display:none;
- text-align:center;
- color:red;
- font-size:75px;
- text-shadow:0 0 25px red;
+#bar {
+  height: 100%;
+  width: 0%;
+  background: red;
+  box-shadow: 0 0 12px red;
+  transition: width .3s;
 }
 
-#reveal{
- display:none;
- text-align:center;
+#percent {
+  text-align: center;
+  color: red;
+  margin-top: 8px;
 }
 
-#reveal h2{
- color:red;
- font-size:35px;
- text-shadow:0 0 20px red;
+#danger {
+  color: red;
+  font-size: clamp(22px, 5vw, 38px);
+  font-weight: 900;
+  text-align: center;
+  margin-top: 28px;
+  text-shadow: 0 0 15px red;
+  animation: blink .65s infinite;
 }
 
-.skull{
- font-size:75px;
- animation:glitch .3s infinite;
+@keyframes blink {
+  50% { opacity: .12; }
 }
 
-.footer{
- color:#777;
- text-align:center;
- font-size:10px;
- margin-top:18px;
+#mute {
+  margin-top: 16px;
+  padding: 9px 16px;
+  background: #222;
+  border: 1px solid #777;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
+/* REVEAL */
+#reveal {
+  background: #050505;
+  flex-direction: column;
+}
+
+#reveal h1 {
+  color: red;
+  font-size: clamp(35px, 8vw, 65px);
+  text-shadow: 0 0 20px red;
+}
+
+#reveal p {
+  color: white;
+  line-height: 1.7;
+}
+
+.again {
+  background: red;
+  color: white;
+  border: 0;
+  padding: 15px 28px;
+  font-size: 17px;
+  font-weight: bold;
+  border-radius: 7px;
+  cursor: pointer;
+}
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- STAGE 1 -->
+<section id="offer" class="screen active">
+  <div class="offer-card">
+    <h2>🎁 Special Reward!</h2>
+    <p>
+      Click below to instantly activate 50GB Free
+      4G/5G High-Speed Data for 30 Days.
+    </p>
+    <button class="claim" onclick="startPrank()">
+      CLAIM NOW
+    </button>
+    <p style="font-size:11px;color:#777">
+      Fictional demonstration — no real data offer.
+    </p>
+  </div>
+</section>
 
-<div id="main">
+<!-- STAGE 2 -->
+<section id="terminal" class="screen">
+  <div class="terminal-box">
+    <h1 class="terminal-title">DARK SIGNAL</h1>
 
-<h1>DARK SIGNAL</h1>
+    <p class="simulation">
+      ⚠ FICTIONAL HORROR SIMULATION — NO REAL DEVICE ACCESS
+    </p>
 
-<div class="subtitle">
-UNKNOWN TRANSMISSION DETECTED
-</div>
+    <div id="logs"></div>
 
-<div class="notice">
-⚠ SIMULATED HORROR EXPERIENCE — NO REAL ACCESS ⚠
-</div>
+    <div class="progress">
+      <div id="bar"></div>
+    </div>
 
-<p>Target: FRIEND</p>
-<p>Status: <span id="status">WAITING...</span></p>
+    <div id="percent">0%</div>
 
-<div class="terminal" id="terminal">
-<div>> Initializing terminal...</div>
-<div>> Loading visual simulation...</div>
-<div>> Awaiting command...</div>
-</div>
+    <div id="danger">
+      ⚠ YOUR DEVICE IS COMPLETELY HACKED! ⚠
+    </div>
 
-<div class="progress-bg">
-<div class="progress" id="progress"></div>
-</div>
+    <div style="text-align:center">
+      <button id="mute" onclick="toggleSound()">
+        🔊 MUTE SIREN
+      </button>
+    </div>
+  </div>
+</section>
 
-<div id="percent">0%</div>
-
-<button id="start" onclick="startPrank()">
-⚡ START SIMULATION
-</button>
-
-<div class="footer">
-ENTERTAINMENT ONLY • NO DATA IS ACCESSED
-</div>
-
-</div>
-
-<div id="countdown">
-<div>⚠</div>
-<div id="number">5</div>
-<p style="font-size:13px">FINAL TRANSMISSION INCOMING</p>
-</div>
-
-<div id="reveal">
-
-<div class="skull">💀</div>
-
-<h2>YOU GOT PRANKED!</h2>
-
-<h2 style="color:#00ff66">HAHAHAHA 😂</h2>
-
-<p style="color:white;font-size:17px">
-HEY FRIEND! DID YOU GET SCARED?
-</p>
-
-<p style="color:#aaa">
-Relax! Nothing was accessed or uploaded.
-This was just a horror prank!
-</p>
-
-<button onclick="location.reload()">
-🔄 PLAY AGAIN
-</button>
-
-</div>
-
-</div>
+<!-- STAGE 3 -->
+<section id="reveal" class="screen">
+  <h1>YOU GOT PRANKED!</h1>
+  <p>
+    😂 Relax! Nothing was accessed or uploaded.<br>
+    Your phone is safe.<br>
+    This was only a fictional horror prank!
+  </p>
+  <button class="again" onclick="restart()">
+    PLAY AGAIN
+  </button>
+</section>
 
 <script>
+let audioContext = null;
+let sirenTimer = null;
+let soundOn = true;
+let prankTimer = null;
 
 const messages = [
-"[SYSTEM] Connecting to secure gateway...",
-"[INFO] Bypassing Knox & Android Security...",
-"[ACCESS] Internal Storage Mount point located.",
-"[WARNING] Extracting WhatsApp Database & Media...",
-"[SYSTEM] Reading Camera Cache & Private Photos...",
-"[ALERT] Uploading credentials to remote server...",
-"[CRITICAL] Executing root payload script..."
+  ["[SYSTEM] Connecting to secure gateway...", "normal"],
+  ["[INFO] Bypassing Knox & Android Security...", "warning"],
+  ["[ACCESS] Internal Storage Mount point located.", "normal"],
+  ["[WARNING] Extracting WhatsApp Database & Media...", "warning"],
+  ["[SYSTEM] Reading Camera Cache & Private Photos...", "normal"],
+  ["[ALERT] Uploading credentials to remote server...", "danger"],
+  ["[CRITICAL] Executing root payload script...", "danger"],
+
+  ["[WARNING] Unknown process detected...", "warning"],
+  ["[SYSTEM] Running fictional security scan...", "normal"],
+  ["[ALERT] Simulated firewall warning triggered...", "danger"],
+  ["[CRITICAL] Simulated system status: COMPROMISED...", "danger"],
+  ["[WARNING] Emergency alarm sequence activated...", "warning"],
+  ["[SYSTEM] Final simulation countdown started...", "normal"],
+  ["[ALERT] Horror sequence almost complete...", "danger"]
 ];
 
-let running = false;
-
-const terminal = document.getElementById("terminal");
-
-function addLine(message){
-
- const line = document.createElement("div");
- line.className = "line";
-
- if(message.includes("WARNING") ||
-    message.includes("CRITICAL") ||
-    message.includes("ALERT")){
-   line.classList.add("red");
- }else{
-   line.classList.add("green");
- }
-
- line.textContent = message;
- terminal.appendChild(line);
-
- terminal.scrollTop = terminal.scrollHeight;
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.remove("active")
+  );
+  document.getElementById(id).classList.add("active");
 }
 
-function startPrank(){
-
- if(running)return;
- running=true;
-
- document.getElementById("start").disabled=true;
- document.getElementById("start").textContent="SIMULATION RUNNING...";
- document.getElementById("status").textContent="SCANNING...";
-
- let progress=0;
- let index=0;
-
- const timer=setInterval(()=>{
-
-   progress += Math.floor(Math.random()*4)+2;
-
-   if(progress>100)progress=100;
-
-   document.getElementById("progress").style.width=progress+"%";
-   document.getElementById("percent").textContent=progress+"%";
-
-   if(index<messages.length &&
-      progress >= ((index+1)*12)){
-
-      addLine(messages[index]);
-      index++;
-
-   }
-
-   if(progress>=100){
-
-     clearInterval(timer);
-
-     addLine("> SIMULATION COMPLETE.");
-     addLine("> Preparing final reveal...");
-
-     setTimeout(beginCountdown,1200);
-   }
-
- },350);
-
+function startPrank() {
+  showScreen("terminal");
+  startSound();
+  runSequence();
 }
 
-function beginCountdown(){
+function runSequence() {
+  const logs = document.getElementById("logs");
+  const bar = document.getElementById("bar");
+  const percent = document.getElementById("percent");
 
- document.getElementById("main").style.display="none";
- document.getElementById("countdown").style.display="block";
+  logs.innerHTML = "";
+  bar.style.width = "0%";
+  percent.textContent = "0%";
 
- document.body.classList.add("flash");
+  let i = 0;
 
- let count=5;
+  prankTimer = setInterval(() => {
+    if (i >= messages.length) {
+      clearInterval(prankTimer);
+      setTimeout(() => {
+        stopSound();
+        showScreen("reveal");
+      }, 3500);
+      return;
+    }
 
- document.getElementById("number").textContent=count;
+    const line = document.createElement("div");
+    line.className = "log " + messages[i][1];
+    line.textContent = messages[i][0];
+    logs.appendChild(line);
 
- const countdownTimer=setInterval(()=>{
+    logs.scrollTop = logs.scrollHeight;
 
-   count--;
+    const progress = Math.round(
+      ((i + 1) / messages.length) * 100
+    );
 
-   if(count>0){
-     document.getElementById("number").textContent=count;
-   }else{
+    bar.style.width = progress + "%";
+    percent.textContent = progress + "%";
 
-     clearInterval(countdownTimer);
-
-     document.getElementById("countdown").style.display="none";
-
-     document.getElementById("reveal").style.display="block";
-
-     document.body.classList.remove("flash");
-   }
-
- },1000);
-
+    i++;
+  }, 2200);
 }
 
+/* Original electronic-style siren, started by visitor click */
+function startSound() {
+  if (!soundOn) return;
+
+  try {
+    audioContext = new (window.AudioContext ||
+      window.webkitAudioContext)();
+
+    audioContext.resume();
+
+    let high = false;
+
+    sirenTimer = setInterval(() => {
+      if (!audioContext || !soundOn) return;
+
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.type = "sawtooth";
+      osc.frequency.value = high ? 880 : 620;
+      gain.gain.value = 0.035;
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+
+      osc.start();
+      osc.stop(audioContext.currentTime + 0.35);
+
+      high = !high;
+    }, 450);
+  } catch (e) {
+    console.log("Audio unavailable");
+  }
+}
+
+function stopSound() {
+  clearInterval(sirenTimer);
+  sirenTimer = null;
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+
+  document.getElementById("mute").textContent =
+    soundOn ? "🔊 MUTE SIREN" : "🔇 UNMUTE SIREN";
+
+  if (soundOn) startSound();
+  else stopSound();
+}
+
+function restart() {
+  clearInterval(prankTimer);
+  stopSound();
+  soundOn = true;
+
+  document.getElementById("mute").textContent =
+    "🔊 MUTE SIREN";
+
+  showScreen("offer");
+}
 </script>
 
 </body>
